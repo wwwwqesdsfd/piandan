@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "个人视频库 · 标签页录制",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "手动选择一个有权录制的视频页面，录下该标签页及其声音。",
+  "permissions": ["activeTab", "scripting", "tabCapture", "offscreen", "downloads", "storage"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "录制或停止当前标签页", "default_popup": "popup.html" }
+}

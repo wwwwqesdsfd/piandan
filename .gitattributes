@@ -1,0 +1,7 @@
+# The Windows packager derives the dependency directory name from the manifest bytes.
+/packaging/feishu-win-x64.lock.json -text
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.webm binary

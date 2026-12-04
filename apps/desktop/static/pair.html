@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#193c31">
+  <meta name="referrer" content="no-referrer">
+  <title>手机配对 · 片单</title>
+  <link rel="stylesheet" href="/static/companion.css">
+  <script src="/static/pair.js" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="wordmark" href="/"><i class="mark" aria-hidden="true"></i>片单</a>
+  <nav aria-label="桌面导航"><a href="/">收藏库</a><a href="/recorder/index.html" target="_blank" rel="noopener">录制工作台</a><a href="/static/pair.html" aria-current="page">手机配对</a></nav>
+</header>
+<main class="workspace pair-workspace">
+  <div class="page-heading"><div><h1>手机配对</h1><p id="intro" role="status">正在读取收件箱设置…</p></div><button class="utility" id="refresh" type="button">刷新配对信息</button></div>
+  <section id="card" class="pair-grid panel" hidden aria-labelledby="scan-heading">
+    <div class="scan-side">
+      <div class="scan-mat"><img id="qr" alt="用手机相机扫描这个二维码以连接收藏库" hidden><span id="no-qr" hidden>请使用配对链接</span></div>
+      <p>用 iPhone 或安卓手机的相机扫码</p>
+    </div>
+    <div class="connect-side">
+      <h2 id="scan-heading">手机片单</h2>
+      <p class="subtle" id="pair-capabilities">用手机相机扫码，在浏览器中打开片单。</p>
+      <div class="connection-settings">
+        <label for="address">连接方式</label>
+        <select id="address"></select>
+        <button id="copy" class="action" type="button">复制配对链接</button>
+        <textarea id="manual" aria-label="可复制的配对链接" readonly hidden></textarea>
+        <small id="note" role="status"></small>
+        <code id="bookmark" aria-label="配对后常用的手机片单网址"></code>
+      </div>
+    </div>
+  </section>
+  <section id="unavailable" class="panel unavailable" hidden><div class="phone-icon" aria-hidden="true"></div><h2>等待收件箱</h2><p id="unavailable-detail"></p></section>
+</main>
+</body>
+</html>

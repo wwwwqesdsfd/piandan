@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#193c31">
+  <title>录制工作台 · 片单</title>
+  <link rel="stylesheet" href="/static/companion.css">
+  <script src="/recorder/record.js" defer></script><script src="/recorder/watch.js" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="wordmark" href="/"><i class="mark" aria-hidden="true"></i>片单</a>
+  <nav aria-label="桌面导航"><a href="/" target="_blank" rel="noopener">收藏库</a><a href="/recorder/index.html" aria-current="page">录制工作台</a><a href="/static/pair.html" target="_blank" rel="noopener">手机配对</a></nav>
+</header>
+<main class="workspace">
+  <div class="page-heading"><div><h1>录制工作台</h1><p>录制时保持此页打开、电脑唤醒。切换到其他窗口后，队列会继续运行。</p></div></div>
+  <div class="record-grid">
+    <div class="record-column">
+      <section class="panel controls">
+        <h2>添加视频</h2>
+        <form id="add-form">
+          <div><label for="url">视频文件网址</label><input type="url" id="url" placeholder="https://…/video.mp4" required></div>
+          <div><label for="item">录完保存到</label><select id="item"><option value="">此工作台，手动另存</option></select></div>
+          <label class="check"><input type="checkbox" id="permission" required>我有权保存这个视频</label>
+          <div class="actions"><button class="action">加入队列</button><button type="button" class="utility" id="sample">加入自制测试片</button></div>
+        </form>
+      </section>
+      <details class="panel watch"><summary>手机收藏后自动录制</summary>
+        <form id="watch-form">
+          <p>开启监听后，新收藏中来自授权网站的 MP4 或 WebM 直链会自动排队，录完存回收藏。</p>
+          <div><label for="watch-origin">授权网站地址</label><input type="url" id="watch-origin" required placeholder="https://media.example.com"></div>
+          <label class="check"><input type="checkbox" required id="watch-consent">我确认此网站及相关作品允许录制</label>
+          <div class="actions"><button class="action" id="watch-on">开启监听</button><button class="utility" type="button" id="watch-off" disabled>关闭监听</button></div>
+          <p id="watch-status" role="status"></p>
+        </form>
+      </details>
+    </div>
+    <section class="panel monitor">
+      <div class="monitor-heading"><i class="record-indicator" aria-hidden="true"></i><h2>录制队列</h2></div>
+      <div id="queue" class="queue"></div>
+      <div id="screen" hidden><h3>正在播放的源视频</h3><video id="video" playsinline preload="auto"></video></div>
+      <div class="actions"><button id="start" class="action">开始队列</button><button id="stop" class="utility" disabled>停止本批</button></div>
+      <p id="status" role="status">可以先用带声音的 4 秒测试片检查录制。</p>
+      <details class="help"><summary>支持哪些来源？</summary><p>工作台可录制你有权保存且浏览器可读取的视频文件直链。普通平台作品页可先加入收藏。已有视频文件可直接关联到收藏，保留原画质。</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>

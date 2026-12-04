@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173b30">
+  <meta name="referrer" content="no-referrer">
+  <title>飞书收件 · 片单</title>
+  <link rel="stylesheet" href="/static/companion.css">
+  <link rel="stylesheet" href="/static/feishu.css">
+  <script src="/static/feishu.js" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="wordmark" href="/"><i class="mark" aria-hidden="true"></i>片单</a>
+  <nav aria-label="桌面导航"><a href="/">收藏库</a><a href="/static/pair.html">手机配对</a><a href="/static/feishu.html" aria-current="page">飞书收件</a></nav>
+</header>
+<main class="workspace">
+  <div class="page-heading"><div><h1>飞书收件</h1><p>把视频链接私聊发给自己的机器人，常开的电脑会把它加入片单。</p></div></div>
+  <div class="setup-grid">
+    <section class="panel connection" aria-labelledby="connection-heading">
+      <div class="connection-top">
+        <div class="connection-title"><span class="inbox-symbol" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 13 4-8h10l4 8v6H3z"/><path d="M3 13h5l1.5 2h5l1.5-2h5"/></svg></span><h2 id="connection-heading">我的收件箱</h2></div>
+        <span id="connection-state" class="state" role="status">正在读取</span>
+      </div>
+      <div class="connection-body">
+        <p id="state-detail" class="subtle">正在读取电脑的连接状态…</p>
+        <div id="quick-connect" hidden>
+          <button id="start-registration" class="action" type="button">用飞书扫码连接</button>
+          <div id="registration-card" hidden>
+            <img id="registration-qr" alt="使用手机飞书扫码绑定片单助手" hidden>
+            <p id="registration-message" role="status"></p>
+            <a id="registration-link" class="guide-link" target="_blank" rel="noopener noreferrer" hidden>在浏览器打开飞书授权页 ↗</a>
+            <div><button type="button" class="plain-button" id="cancel-registration" hidden>取消此次绑定</button></div>
+          </div>
+        </div>
+        <dl id="connection-facts" hidden>
+          <div><dt>应用 ID</dt><dd id="bound-app"></dd></div>
+          <div><dt>最近收件</dt><dd id="last-received"></dd></div>
+          <div id="last-event-row" hidden><dt>最近事件</dt><dd id="last-event"></dd></div>
+        </dl>
+        <div class="actions" id="connection-actions" hidden>
+          <button type="button" id="toggle-connection" class="utility">暂停收件</button>
+        </div>
+        <button type="button" id="edit-credentials" class="plain-button" aria-expanded="false" aria-controls="credentials" hidden>手动填写应用凭证</button>
+        <form id="credentials" method="post" autocomplete="off" hidden>
+          <div><label for="app-id">App ID</label><input id="app-id" type="text" required spellcheck="false" autocapitalize="none" placeholder="cli_…" maxlength="150"></div>
+          <div><label for="app-secret">App Secret</label><input id="app-secret" type="password" required autocomplete="new-password" spellcheck="false" maxlength="512" placeholder="粘贴应用密钥"></div>
+          <div class="actions"><button id="save" class="action" type="submit">保存并连接</button><button type="button" class="plain-button" id="cancel-edit">取消</button></div>
+        </form>
+        <p class="feedback" id="feedback" role="status"></p>
+      </div>
+    </section>
+    <section class="panel guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">收下第一条视频</h2>
+      <ol class="steps">
+        <li><h3>用手机飞书扫码</h3><p>点击「用飞书扫码连接」，在飞书确认创建专用机器人「片单助手」，回到这里查看连接状态。</p></li>
+        <li><h3>发一条分享链接</h3><p>在抖音、B 站或小红书点「分享 → 复制链接」，打开飞书，搜索刚创建的机器人，在单聊里粘贴并发送整段文字。</p></li>
+        <li><h3>在电脑查看收藏</h3><p>保持片单运行。收件后，这里会显示最近收件时间，你也可以直接查看收藏条目。</p><a class="guide-link" href="/">打开收藏库 →</a></li>
+      </ol>
+      <details class="manual-guide"><summary>手动创建或检查机器人配置</summary>
+        <p>在飞书开发者后台创建企业自建应用，添加「机器人」能力。从「凭证与基础信息」复制 App ID 和 App Secret，在本页手动填写并连接。</p>
+        <p>在「权限管理」开通「获取用户发给机器人的单聊消息」<code>im:message.p2p_msg:readonly</code>。在「事件与回调」选择「使用长连接接收事件」，添加「接收消息」<code>im.message.receive_v1</code>。</p>
+        <p>把应用可用范围设为你自己。若后台提示发布或审核，创建并发布版本，按所在组织要求完成审批。</p>
+        <a class="guide-link" href="https://open.feishu.cn/app" target="_blank" rel="noopener noreferrer">打开飞书开发者后台 ↗</a>
+      </details>
+    </section>
+  </div>
+</main>
+</body>
+</html>

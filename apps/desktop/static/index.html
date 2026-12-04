@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#192f2a"><title>片单 · 个人视频收藏库</title>
+  <link rel="stylesheet" href="/static/studio.css">
+  <link rel="stylesheet" href="/static/collection-view.css">
+  <link rel="stylesheet" href="/static/queue-view.css">
+  <script defer src="/static/playlist-drag.js"></script>
+  <script defer src="/static/collection-view.js"></script>
+  <script defer src="/static/library.js"></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbol-bank" aria-hidden="true">
+  <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m8.2 12 2.4 2.4 5.2-5.2"/></symbol>
+  <symbol id="icon-drive" viewBox="0 0 24 24"><path d="M4 14.5 6.6 5h10.8l2.6 9.5"/><rect x="3.5" y="13" width="17" height="6" rx="2"/><path d="M7 16h.1M10 16h.1"/></symbol>
+  <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="6.7" y="2.5" width="10.6" height="19" rx="2.4"/><path d="M10.3 5h3.4M11.7 18.4h.6"/></symbol>
+  <symbol id="icon-recorder" viewBox="0 0 24 24"><rect x="3.4" y="5.5" width="13" height="13" rx="2.2"/><path d="m16.4 10 4.3-2v8l-4.3-2z"/><circle cx="8.5" cy="11.9" r="1.5"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.5 15.5 4.6 4.6"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="icon-sync" viewBox="0 0 24 24"><path d="M19.6 9.4A8 8 0 0 0 6.2 6L3.7 8.7m0-4.5v4.6h4.7M4.4 14.6A8 8 0 0 0 17.8 18l2.5-2.7m0 4.5v-4.6h-4.7"/></symbol>
+  <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="icon-shelf" viewBox="0 0 24 24"><path d="M4 14V6.5A1.5 1.5 0 0 1 5.5 5h4l2 2h7A1.5 1.5 0 0 1 20 8.5V14"/><path d="m3 13.5 1.8 5h14.4l1.8-5H15l-1.3 2h-3.4L9 13.5z"/></symbol>
+  <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 7h16m-13 5h10m-7 5h4"/></symbol>
+  <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+  <symbol id="icon-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="icon-douyin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.6 3.5c.3 2.1 1.6 3.6 3.9 3.8v2.6a7 7 0 0 1-3.9-1.2v6.1a4.8 4.8 0 1 1-4.8-4.8h.7v2.6h-.7a2.2 2.2 0 1 0 2.2 2.2V3.5Z"/></symbol>
+  <symbol id="icon-bilibili" viewBox="0 0 24 24"><path d="m8.4 4.7 2.2 2.6m5-2.6-2.1 2.6"/><rect x="4.5" y="7.4" width="15" height="11.5" rx="2.4"/><path d="m8.1 12.7 2.5-1.1m5.3 1.1-2.5-1.1m-2.6 4c.8.6 1.6.6 2.4 0"/></symbol>
+  <symbol id="icon-xiaohongshu" viewBox="0 0 24 24"><text x="12" y="15" text-anchor="middle" textLength="20" lengthAdjust="spacingAndGlyphs" fill="currentColor" stroke="none" font-size="7.9" font-weight="800">小红书</text></symbol>
+  <symbol id="icon-link" viewBox="0 0 24 24"><path d="m10.5 13.5 3-3m-1.6-3.6 1.4-1.4a3.7 3.7 0 0 1 5.2 5.2l-2.1 2.1a3.7 3.7 0 0 1-5.2 0m.9 4.3-1.4 1.4a3.7 3.7 0 0 1-5.2-5.2l2.1-2.1a3.7 3.7 0 0 1 5.2 0"/></symbol>
+</svg>
+<div class="app-shell">
+  <aside class="rail" aria-label="应用导航">
+    <div class="brand"><span class="logo-mark" aria-hidden="true"><i></i><b></b></span><div class="brand-type"><strong>片单</strong></div></div>
+    <nav id="tabs" class="rail-navigation" aria-label="资料库">
+      <div class="rail-group rail-primary">
+        <button type="button" class="rail-link" data-view="all" aria-pressed="true"><svg aria-hidden="true" class="glyph"><use href="#icon-grid"></use></svg><span>收藏列表</span></button>
+        <button type="button" class="rail-link" data-view="playlist" aria-pressed="false"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M4 6h15M4 11h10M4 16h6m5-3 5 3-5 3z"/></svg><span>播放列表</span></button>
+      </div>
+      <div class="rail-group rail-filters" role="group" aria-label="收藏筛选">
+        <button type="button" class="rail-link" data-view="watched" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#icon-check"></use></svg><span>已经看过</span></button>
+        <button type="button" class="rail-link" data-view="local" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#icon-drive"></use></svg><span>可播放视频</span></button>
+      </div>
+    </nav>
+    <details id="sidebar-settings">
+      <summary class="rail-link"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4"/></svg><span>设置</span><svg aria-hidden="true" class="glyph small settings-chevron"><use href="#icon-down"></use></svg></summary>
+      <nav class="rail-tools" aria-label="设置">
+        <a class="rail-link" href="/static/pair.html"><svg aria-hidden="true" class="glyph"><use href="#icon-phone"></use></svg><span>手机配对</span></a>
+        <a class="rail-link" href="/static/feishu.html"><svg aria-hidden="true" class="glyph"><use href="#icon-shelf"></use></svg><span>飞书收件</span></a>
+        <button type="button" class="rail-link" id="sidebar-record-settings"><svg aria-hidden="true" class="glyph"><use href="#icon-drive"></use></svg><span>后台与同步</span></button>
+        <a class="rail-link" href="/recorder/index.html" target="_blank" rel="noopener"><svg aria-hidden="true" class="glyph"><use href="#icon-recorder"></use></svg><span>录制工作台</span></a>
+      </nav>
+    </details>
+    <div class="rail-status"><span id="health-dot" aria-hidden="true"></span><span id="sync-status" role="status"></span></div>
+  </aside>
+  <div class="workspace" data-page="all">
+    <div id="sync-warning" role="alert" hidden></div>
+    <main>
+      <header class="page-head"><div class="heading"><h1 id="view-title">收藏列表</h1><span id="counter" aria-live="polite"></span></div>
+        <div class="head-actions"><button class="button secondary" id="sync" aria-label="同步收藏"><svg aria-hidden="true" class="glyph " viewBox="0 0 24 24"><use href="#icon-sync"></use></svg><span>同步收藏</span></button><button class="button primary" id="collect"><svg aria-hidden="true" class="glyph " viewBox="0 0 24 24"><use href="#icon-plus"></use></svg><span>收一条</span></button></div>
+        <div class="list-filters">
+          <label class="search"><svg aria-hidden="true" class="glyph"><use href="#icon-search"></use></svg><input id="query" type="search" placeholder="搜索标题或作者" aria-label="搜索标题或作者" aria-keyshortcuts="Control+k Meta+k"></label>
+          <label class="select-wrap" id="source-filter-wrap"><svg aria-hidden="true" class="glyph"><use href="#icon-filter"></use></svg><select id="platform" aria-label="筛选来源"><option value="">全部来源</option><option value="douyin">抖音</option><option value="bilibili">B 站</option><option value="xiaohongshu">小红书</option><option value="unknown">其他</option></select><svg aria-hidden="true" class="glyph small"><use href="#icon-down"></use></svg></label>
+          <label class="select-wrap" id="queue-filter-wrap"><select id="queue-filter" aria-label="按是否已加入播放列表筛选"><option value="">全部收藏</option><option value="outside">未入播放列表</option><option value="inside">已入播放列表</option></select><svg aria-hidden="true" class="glyph small"><use href="#icon-down"></use></svg></label>
+        </div>
+      </header>
+      <details id="background-settings">
+        <summary>后台保存与同步</summary>
+        <div class="background-options">
+          <section class="recording-bar" aria-labelledby="recording-heading">
+            <span class="recording-icon"><svg class="glyph" aria-hidden="true"><use href="#icon-recorder"></use></svg></span>
+            <div class="recording-copy"><h2 id="recording-heading">后台自动录制</h2><p id="recording-summary" role="status">正在读取录制设置…</p></div>
+            <button type="button" id="recording-toggle" role="switch" aria-checked="false" aria-labelledby="recording-heading" aria-describedby="recording-summary" disabled><span id="recording-mode">读取中</span><span class="switch-track" aria-hidden="true"></span></button>
+          </section>
+          <section class="recording-bar" aria-labelledby="xhs-session-heading">
+            <span class="recording-icon xhs-icon"><svg class="glyph" aria-hidden="true"><use href="#icon-xiaohongshu"></use></svg></span>
+            <div class="recording-copy"><h2 id="xhs-session-heading">小红书账号</h2><p id="xhs-session-summary" role="status">正在读取登录状态…</p></div>
+            <button type="button" id="xhs-session-open" class="button secondary" aria-describedby="xhs-session-summary" disabled>登录小红书</button>
+          </section>
+          <section id="nas-sync" class="recording-bar" aria-labelledby="nas-sync-heading" hidden>
+            <span class="recording-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-drive"></use></svg></span>
+            <div class="recording-copy"><h2 id="nas-sync-heading">NAS 同步</h2><p id="nas-sync-summary" role="status"></p></div>
+          </section>
+          <details id="nas-folder-renew" hidden>
+            <summary>更新手机播放目录分享</summary>
+            <form id="nas-folder-form" autocomplete="off">
+              <p id="nas-folder-expiry" hidden></p>
+              <p>在绿联打开「存储空间 1 → 播单视频」，为「手机播放」子目录创建带提取码的新分享，选 30 天、1000 次刷新。</p>
+              <p>把新链接和提取码填在下面，点「更新分享」。整个目录更新一次即可，手机继续使用原来的书签。</p>
+              <label>目录分享地址<input id="nas-folder-url" type="url" required maxlength="16384" spellcheck="false" placeholder="https://web.ugreen.cloud/…"></label>
+              <label>提取码<input id="nas-folder-code" type="password" required maxlength="16" pattern="[A-Za-z0-9]{1,16}" autocomplete="off"></label>
+              <label>绿联显示的到期日（选填）<input id="nas-folder-date" type="date" aria-describedby="nas-folder-date-hint"></label>
+              <p id="nas-folder-date-hint">留空时，片单从绿联分享页读取有效期。</p>
+              <button class="button primary" type="submit">更新分享</button>
+              <p id="nas-folder-status" role="status"></p>
+            </form>
+          </details>
+        </div>
+      </details>
+      <section id="empty" class="welcome" aria-labelledby="empty-title">
+        <div class="welcome-copy"><h2 id="empty-title">添加第一条视频</h2>
+          <div class="welcome-actions"><a class="button light" href="/static/pair.html"><svg aria-hidden="true" class="glyph " viewBox="0 0 24 24"><use href="#icon-phone"></use></svg>配对手机</a><button id="preview-sample" class="text-on-dark"><svg aria-hidden="true" class="glyph small" viewBox="0 0 24 24"><use href="#icon-play"></use></svg>试播样片</button></div>
+        </div>
+      </section>
+      <section aria-labelledby="section-title" class="collection">
+        <h2 class="sr-only" id="section-title">收藏列表</h2>
+        <div id="playlist-tools" hidden>
+          <button type="button" class="button primary" id="queue-play" disabled><svg class="glyph" aria-hidden="true"><use href="#icon-play"></use></svg><span id="queue-command">自动连播</span></button>
+          <button type="button" class="button" id="queue-next" hidden>下一部</button>
+          <p id="queue-summary"></p>
+          <label class="queue-preference"><input type="checkbox" id="queue-auto-add" disabled>新收藏自动入队</label>
+        </div>
+        <div id="browser-grid" class="browser-grid">
+          <div id="list" class="list" aria-labelledby="section-title"></div>
+          <section class="viewer" id="viewer" aria-label="观看区" hidden>
+            <article id="detail" hidden>
+              <h2 id="title"></h2>
+              <p id="detail-author" hidden></p>
+              <div id="player" aria-live="polite"></div>
+              <div id="actions" class="actions"></div>
+              <details id="item-details">
+                <summary>详情<svg aria-hidden="true" class="glyph small"><use href="#icon-down"></use></svg></summary>
+                <div class="detail-body">
+                  <div class="detail-meta"><div class="kicker" id="source"></div><button type="button" id="playlist-toggle" aria-pressed="false">加入播放列表</button></div>
+                  <div id="detail-actions" class="actions"></div>
+                  <div id="media-wrap"><h3>视频文件</h3><div id="files"></div></div>
+                </div>
+              </details>
+              <details id="item-management">
+                <summary>录制与管理<svg aria-hidden="true" class="glyph small"><use href="#icon-down"></use></svg></summary>
+                <div class="detail-body">
+                  <section class="item-recording" aria-labelledby="item-record-heading">
+                    <div class="item-record-head"><h3 id="item-record-heading">后台录制</h3><span id="record-state"></span><button type="button" id="record-settings">录制设置</button></div>
+                    <p id="record-reason" role="status"></p><button type="button" id="record-item" hidden>加入录制队列</button>
+                  </section>
+                  <div class="actions"><button type="button" id="import-media">关联本地视频</button></div>
+                  <details id="nas-playback" hidden>
+                    <summary>绿联 NAS 播放源</summary>
+                    <form id="nas-share-form" autocomplete="off">
+                      <label id="nas-media-label">视频文件<select id="nas-media"></select></label>
+                      <label>绿联单文件分享地址<input id="nas-share-url" type="url" required placeholder="https://web.ugreen.cloud/…" spellcheck="false" maxlength="16384"></label>
+                      <label>提取码<input id="nas-share-code" type="password" required maxlength="16" pattern="[A-Za-z0-9]{1,16}" autocomplete="off"></label>
+                      <button type="submit" class="button primary" id="nas-share-save">验证并绑定</button>
+                      <p id="nas-share-status" role="status"></p>
+                    </form>
+                  </details>
+                  <details id="edit"><summary>编辑信息</summary><form id="edit-form"><label>作品地址<input id="source-url" type="url"></label><label>内容类型<select id="kind"><option value="unknown">未识别</option><option value="video">视频</option><option value="image_text">图文</option></select></label><button class="button primary">保存</button><p id="edit-status" role="status"></p></form></details>
+                  <div class="watch-controls"><button id="watched">标为看过</button><button id="next">下一条</button><button type="button" id="delete-item">删除收藏</button></div>
+                </div>
+              </details>
+            </article>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<dialog id="import-dialog"><form id="import-form"><h2>关联本地视频</h2><label>选择文件 <input id="file" type="file" accept=".mp4,.m4v,.webm,.mov,.mkv" required></label><label>内容范围 <select id="coverage"><option value="full">完整版</option><option value="clip">片段</option></select></label><p id="import-status" role="status"></p><div class="actions"><button type="button" id="cancel">取消</button><button class="button primary" id="do-import">添加到收藏</button></div></form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-title delete-note">
+  <h2 id="delete-heading">删除这条收藏？</h2>
+  <p id="delete-title"></p>
+  <p id="delete-note">这条收藏和片单保存的本地视频将一并删除。绿联若开启同步删除，NAS 上的对应视频也可能被移除。</p>
+  <p id="delete-error" role="alert"></p>
+  <div class="actions"><button type="button" id="cancel-delete" autofocus>取消</button><button type="button" id="confirm-delete">确认删除</button></div>
+</dialog>
+<dialog id="sample-dialog" aria-labelledby="sample-title"><div class="sample-head"><h2 id="sample-title">试播样片</h2><button id="close-sample" type="button" aria-label="关闭样片">关闭</button></div><video id="sample-video" controls playsinline preload="none" src="/recorder/sample.webm"></video></dialog>
+</body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183d32">
+  <meta name="referrer" content="same-origin">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>片单 · 手机收藏库</title>
+  <link rel="manifest" href="/mobile/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/mobile/icon-192.png">
+  <link rel="apple-touch-icon" href="/mobile/icon-192.png">
+  <link rel="stylesheet" href="/mobile/style.css">
+  <script defer src="/mobile/library.js"></script>
+  <script defer src="/mobile/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="brand"><img src="/mobile/icon-192.png" width="36" height="36" alt="">片单</div>
+      <button id="pair-toggle" class="quiet-button" type="button" aria-controls="pair-panel" aria-expanded="false">设备配对</button>
+    </header>
+    <section id="pair-panel" hidden aria-labelledby="pair-title">
+      <h2 id="pair-title">设备配对</h2>
+      <p id="pair-help">扫描电脑「设置 → 手机配对」中的二维码，或使用提交码仅添加链接。</p>
+      <form id="pair-form">
+        <label for="token">手机提交码</label>
+        <div class="pair-input"><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="粘贴提交码" required><button class="small-primary" type="submit">保存</button></div>
+      </form>
+      <button id="forget" class="text-button" type="button" hidden>解除本机配对</button>
+      <p id="pair-status" role="status"></p>
+    </section>
+    <nav class="sections" aria-label="片单导航">
+      <button id="show-library" type="button" aria-controls="library-view" aria-pressed="false">收藏</button>
+      <button id="show-playlist" type="button" aria-controls="library-view" aria-pressed="false">播放列表</button>
+      <button id="show-collect" type="button" aria-controls="collect-view" aria-pressed="true">＋ 添加</button>
+    </nav>
+    <section id="phone-player" class="phone-player" hidden aria-labelledby="now-playing">
+      <video id="phone-video" controls playsinline preload="metadata"></video>
+      <div class="player-caption"><h2 id="now-playing"></h2><button id="close-player" type="button" class="text-button">关闭播放</button></div>
+      <p id="player-status" class="summary" role="status"></p>
+    </section>
+    <div id="collect-view">
+    <section class="compose" aria-label="添加链接">
+      <div class="compose-body">
+        <form id="share-form">
+          <label for="share-text">分享文字或链接</label>
+          <textarea id="share-text" rows="4" placeholder="粘贴分享文字或链接" required></textarea>
+          <label class="batch-choice"><input type="checkbox" id="batch-mode">从聊天记录批量提取链接</label>
+          <div id="batch-panel" hidden>
+            <p class="summary" id="batch-count" role="status"></p>
+            <ul id="batch-links" aria-label="即将收藏的链接"></ul>
+          </div>
+          <button id="submit" class="primary" type="submit">收藏</button>
+        </form>
+        <p class="feedback" id="feedback" role="status"></p>
+        <button id="see-collection" type="button" class="text-button" hidden>查看收藏 →</button>
+      </div>
+    </section>
+    <details class="history">
+      <summary>提交记录</summary>
+      <div class="history-heading">
+        <p id="queue-status" class="summary" role="status">正在读取记录…</p>
+        <button id="retry" type="button" class="text-button" hidden>重新发送</button>
+      </div>
+      <ul id="history-list" aria-label="本机提交记录"></ul>
+    </details>
+    <details class="help">
+      <summary>如何从手机分享菜单收藏？</summary>
+      <p>支持系统分享目标的安卓浏览器可以先把本页安装到主屏幕，再从分享菜单选“片单”。iPhone 可以复制整段分享文字，回到这里粘贴。</p>
+      <p>暂存内容会在重新打开本页、收件箱可达时补送。清理浏览器网站数据会移除尚未发出的收藏。</p>
+    </details>
+    </div>
+    <section id="library-view" hidden aria-labelledby="library-title">
+      <div class="library-head">
+        <div><h1 id="library-title">我的收藏</h1><span id="library-count" class="summary" role="status"></span></div>
+        <div class="library-tools"><button id="choose-file" class="quiet-button" type="button" hidden>导入视频</button><button id="refresh-library" type="button" class="text-button">刷新</button></div>
+      </div>
+      <div id="library-locked" class="library-notice" hidden>
+        <p id="library-notice" role="status"></p>
+        <button id="library-pair" type="button" class="text-button" hidden>查看配对方式</button>
+      </div>
+      <div id="library-content" hidden>
+        <p id="library-status" class="summary" role="status"></p>
+        <div id="favorites-pane">
+        <details id="folder-share" class="folder-share" hidden>
+          <summary>
+            <span class="folder-share-heading"><span>目录分享到期</span><strong id="folder-share-date"></strong><span id="folder-share-status" hidden></span></span>
+            <span class="folder-share-help">到期怎么换</span>
+          </summary>
+          <div class="folder-share-steps">
+            <ol>
+              <li>在绿联打开「存储空间 1 → 播单视频」，为里面的「手机播放」文件夹重新创建带提取码的分享，选 30 天、1000 次刷新。</li>
+              <li>在电脑片单展开「后台保存与同步 → 更新手机播放目录分享」，填入新链接和提取码，点「更新分享」。</li>
+            </ol>
+            <p>整个目录只需更新一次，手机继续用原来的书签。刷新次数用完时也可以提前更换。</p>
+          </div>
+        </details>
+        <div class="phone-import">
+          <input type="file" id="import-file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv" hidden>
+          <div id="file-choice" hidden>
+            <p id="file-name"></p>
+            <button id="upload-file" type="button" class="text-button">开始导入</button>
+          </div>
+          <progress id="upload-progress" max="100" hidden aria-label="视频上传进度"></progress>
+          <p id="upload-status" class="summary" role="status"></p>
+        </div>
+        <ul id="phone-items" aria-label="手机收藏库"></ul>
+        <p id="favorites-empty" class="empty-state" hidden>收藏还是空的。可以添加分享链接，也可以导入手机里的视频。</p>
+        </div>
+        <div id="playlist-pane" hidden>
+          <div class="queue-bar">
+            <button id="queue-play" class="small-primary" type="button" disabled>自动连播</button>
+            <span id="queue-summary"></span>
+          </div>
+          <ol id="queue-items" aria-label="播放顺序"></ol>
+          <p id="playlist-empty" class="empty-state" hidden>播放列表还是空的。去收藏里点「加入队列」，即可安排连播。</p>
+        </div>
+      </div>
+    </section>
+    <noscript>请打开浏览器的 JavaScript，以便暂存和发送分享内容。</noscript>
+  </main>
+</body>
+</html>

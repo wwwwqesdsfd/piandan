@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>个人视频库 · 单标签页录制</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 325px; padding: 22px; color: #20382f; background: #f7f7f0; font: 14px/1.6 system-ui, sans-serif; }
+  h1 { margin: 0 0 8px; font-size: 22px; }
+  p { margin: 0 0 14px; overflow-wrap: anywhere; }
+  label { display: flex; gap: 6px; align-items: start; margin: 15px 0; }
+  input { margin-top: 5px; }
+  button { width: 100%; background: #254d41; color: white; border: 0; border-radius: 8px; padding: 10px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .55; }
+  [hidden] { display: none !important; }
+</style>
+<h1>标签页录制</h1>
+<p id="status" role="status">正在读取状态…</p>
+<div id="prepare" hidden>
+  <p>从头播放页面中的单个视频，录下整个标签页及其声音。播完后导出到下载目录。</p>
+  <label><input type="checkbox" id="allowed">我拥有此内容或已获得录制许可。</label>
+  <button id="start" disabled>从头录制当前标签页</button>
+</div>
+<button id="stop" hidden>停止并导出已有片段</button>
+<script src="popup.js"></script>
+</html>
